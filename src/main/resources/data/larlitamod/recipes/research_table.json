@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "BCR",
+    "LLL"
+  ],
+  "key": {
+    "P": { "tag": "minecraft:planks" },
+    "B": { "item": "minecraft:writable_book" },
+    "C": { "item": "minecraft:copper_ingot" },
+    "R": { "item": "minecraft:paper" },
+    "L": { "tag": "minecraft:logs" }
+  },
+  "result": {
+    "item": "larlitamod:research_table",
+    "count": 1
+  }
+}

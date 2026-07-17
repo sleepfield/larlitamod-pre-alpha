@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "facing=north,part=left": { "model": "larlitamod:block/research_table", "y": 0 },
+    "facing=east,part=left": { "model": "larlitamod:block/research_table", "y": 90 },
+    "facing=south,part=left": { "model": "larlitamod:block/research_table", "y": 180 },
+    "facing=west,part=left": { "model": "larlitamod:block/research_table", "y": 270 },
+
+    "facing=north,part=right": { "model": "larlitamod:block/research_table_right" },
+    "facing=east,part=right": { "model": "larlitamod:block/research_table_right" },
+    "facing=south,part=right": { "model": "larlitamod:block/research_table_right" },
+    "facing=west,part=right": { "model": "larlitamod:block/research_table_right" }
+  }
+}

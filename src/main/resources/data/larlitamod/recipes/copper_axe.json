@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CC",
+    "CX",
+    " X"
+  ],
+  "key": {
+    "C": { "item": "minecraft:copper_ingot" },
+    "X": { "item": "minecraft:stick" }
+  },
+  "result": { "item": "larlitamod:copper_axe", "count": 1 }
+}

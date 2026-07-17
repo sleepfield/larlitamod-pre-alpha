@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    " X ",
+    " X "
+  ],
+  "key": {
+    "C": { "item": "minecraft:copper_ingot" },
+    "X": { "item": "minecraft:stick" }
+  },
+  "result": {
+    "item": "larlitamod:copper_pickaxe",
+    "count": 1
+  }
+}

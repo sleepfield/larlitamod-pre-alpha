@@ -1,3 +1,17 @@
 {
-  "item.larlitamod.research_note": "Рецепт"
+  "item.larlitamod.research_note": "Исследовательская записка",
+  "item.larlitamod.question_mark": "???",
+  
+  "item.larlitamod.copper_sword": "Медный меч",
+  "item.larlitamod.copper_pickaxe": "Медная кирка",
+  "item.larlitamod.copper_axe": "Медный топор",
+  "item.larlitamod.copper_shovel": "Медная лопата",
+  "item.larlitamod.copper_hoe": "Медная мотыга",
+  
+  "item.larlitamod.copper_helmet": "Медный шлем",
+  "item.larlitamod.copper_chestplate": "Медный нагрудник",
+  "item.larlitamod.copper_leggings": "Медные поножи",
+  "item.larlitamod.copper_boots": "Медные ботинки"
+
+  "block.larlitamod.research_table": "Стол исследований"
 }

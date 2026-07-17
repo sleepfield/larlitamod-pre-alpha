@@ -1,6 +1,6 @@
 package net.bro.larlito.mixin;
 
-import net.bro.larlito.LockedItems;
+import net.bro.larlito.LockedItems; // Импортируем наш рабочий класс блокировок[cite: 1]
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.ArrayList;
 import java.util.List;
 
-// Подавляем все ложные предупреждения IDEA для Mixin-кода
-@SuppressWarnings({"unused", "ConstantConditions"})
+// Подавляем ложные предупреждения среды разработки
+@SuppressWarnings({"unused", "ConstantConditions", "resource"})
 @Mixin(ItemStack.class)
 public class ItemStackMixin {
 
@@ -31,8 +31,8 @@ public class ItemStackMixin {
             return;
         }
 
-        if (LockedItems.isLocked(stack.getItem(), player)) {
-            // ИСПРАВЛЕНО: Теперь используем правильный метод level()
+        // Блокируем использование заблокированных предметов[cite: 1]
+        if (LockedItems.isLocked(stack.getItem(), player)) { //[cite: 1]
             if (player != null && !player.level().isClientSide()) {
                 String message = stack.getItem() instanceof BlockItem
                         ? "§cВы не знаете, как разместить этот блок!"
@@ -43,29 +43,28 @@ public class ItemStackMixin {
         }
     }
 
-    @Inject(method = "getTooltipLines", at = @At("RETURN"), cancellable = true)
-    private void larlitamod$hideLockedTooltipNames(@Nullable Player player, TooltipFlag tooltipFlag, CallbackInfoReturnable<List<Component>> cir) {
+    @Inject(method = "getHoverName", at = @At("HEAD"), cancellable = true)
+    private void larlitamod$hideLockedHoverName(CallbackInfoReturnable<Component> cir) {
         ItemStack stack = (ItemStack) (Object) this;
-        if (player == null || player.isCreative()) {
-            return;
+        if (LockedItems.isLocked(stack.getItem())) { //[cite: 1]
+            cir.setReturnValue(Component.literal("???"));
         }
+    }
 
-        if (LockedItems.isLocked(stack.getItem(), player)) {
-            List<Component> tooltip = cir.getReturnValue();
-            if (tooltip != null && !tooltip.isEmpty()) {
-                List<Component> modifiedTooltip = new ArrayList<>(tooltip);
-                String hiddenName = LockedItems.getHiddenName(stack.getItem());
-
-                modifiedTooltip.set(0, Component.literal(hiddenName));
-                cir.setReturnValue(modifiedTooltip);
-            }
+    @Inject(method = "getTooltipLines", at = @At("RETURN"), cancellable = true)
+    private void larlitamod$hideLockedTooltipLines(@Nullable Player player, TooltipFlag tooltipFlag, CallbackInfoReturnable<List<Component>> cir) {
+        ItemStack stack = (ItemStack) (Object) this;
+        if (LockedItems.isLocked(stack.getItem())) { //[cite: 1]
+            List<Component> tooltip = new ArrayList<>();
+            tooltip.add(Component.literal("???")); // Заменяем все подсказки на ???, обходя лазейку F3+H
+            cir.setReturnValue(tooltip);
         }
     }
 
     @Inject(method = "getDestroySpeed", at = @At("HEAD"), cancellable = true)
     private void larlitamod$reduceDestroySpeed(BlockState state, CallbackInfoReturnable<Float> cir) {
         ItemStack stack = (ItemStack) (Object) this;
-        if (LockedItems.isLocked(stack.getItem())) {
+        if (LockedItems.isLocked(stack.getItem())) { //[cite: 1]
             cir.setReturnValue(1.0F);
         }
     }
@@ -73,7 +72,7 @@ public class ItemStackMixin {
     @Inject(method = "isCorrectToolForDrops", at = @At("HEAD"), cancellable = true)
     private void larlitamod$blockCorrectToolForDrops(BlockState state, CallbackInfoReturnable<Boolean> cir) {
         ItemStack stack = (ItemStack) (Object) this;
-        if (LockedItems.isLocked(stack.getItem())) {
+        if (LockedItems.isLocked(stack.getItem())) { //[cite: 1]
             cir.setReturnValue(false);
         }
     }
